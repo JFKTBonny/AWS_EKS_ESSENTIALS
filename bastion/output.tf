@@ -5,5 +5,5 @@ output "subnets" {
 }
 
 output "public_ip" {
-  value = aws_instance.instances.public_
+  value = aws_instance.instances.public_ip
 }

@@ -37,3 +37,8 @@ variable "eports" {
   type        = list(any)
   default     = [0]
 }
+
+variable "admin_cidr" {
+  description = "CIDR block allowed to connect over SSH"
+  type        = string
+}
