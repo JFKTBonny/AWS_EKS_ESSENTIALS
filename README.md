@@ -50,10 +50,11 @@ kubectl get nodes
 
 ## Try it
 
-### 1. Replace the account ID in `autoscalercontroller.yml`, then deploy it
+### 1. Deploy the autoscaler with your account ID filled in
 
 ```bash
-kubectl apply -f autoscalercontroller.yml
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+sed "s/ACCOUNTID/$ACCOUNT_ID/" autoscalercontroller.yml | kubectl apply -f -
 kubectl -n kube-system rollout status deployment/cluster-autoscaler
 ```
 

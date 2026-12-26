@@ -6,7 +6,7 @@ metadata:
     k8s-addon: cluster-autoscaler.addons.k8s.io
     k8s-app: cluster-autoscaler
   annotations:
-    eks.amazonaws.com/role-arn: arn:aws:iam::163447728448:role/ClusterAutoScalerRole-autoscaler-cluster
+    eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNTID:role/ClusterAutoScalerRole-autoscaler-cluster
   name: cluster-autoscaler
   namespace: kube-system
 ---
