@@ -2,11 +2,14 @@ MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="==MYBOUNDARY=="
 
 --==MYBOUNDARY==
-Content-Type: text/x-shellscript; charset="us-ascii"
+Content-Type: application/node.eks.aws
 
-#!/bin/bash
-/etc/eks/bootstrap.sh public-endpoint-cluster \
-  --kubelet-extra-args '--max-pods=120' \
-  --use-max-pods false
+---
+apiVersion: node.eks.aws/v1alpha1
+kind: NodeConfig
+spec:
+  kubelet:
+    config:
+      maxPods: 120
 
---==MYBOUNDARY==
+--==MYBOUNDARY==--

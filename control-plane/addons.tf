@@ -2,7 +2,7 @@
 resource "aws_eks_addon" "vpc_cni_addon" {
   cluster_name = var.cluster_name                     # The name of the EKS cluster
   addon_name   = "vpc-cni"                            # The name of the add-on to install
-  addon_version = "v1.18.5-eksbuild.1"                # Specific version of the VPC CNI add-on
+  addon_version = "v1.23.3-eksbuild.2"                # Specific version of the VPC CNI add-on
 
   # Configuration overrides for the add-on
   configuration_values = jsonencode({
