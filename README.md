@@ -10,6 +10,7 @@ A VPC with public and private subnets and a NAT gateway, plus:
 
 - The same baseline cluster as `main`
 - Node IAM role with `AmazonS3FullAccess` and `SecretsManagerReadWrite`, broad on purpose
+- Node group with an IMDS hop limit of 2, so pods can reach the node's credentials
 
 | Setting | Value |
 |---|---|
@@ -24,7 +25,7 @@ A VPC with public and private subnets and a NAT gateway, plus:
 | Path | Purpose |
 |---|---|
 | `dataplane/nodes/iam.tf` | The over-permissive node role |
-| `dataplane/nodes/launch-tp.tf` | Launch template with an IMDS hop limit of 2, not used by the node group |
+| `dataplane/nodes/launch-tp.tf` | Launch template with an IMDS hop limit of 2, which lets pods reach the node's credentials |
 | `pods/smapp.yml` | Sample app that reads a secret |
 | `notes.txt` | Risks and mitigations |
 
@@ -68,8 +69,8 @@ kubectl port-forward pod/smapp 8080:8080
 
 ## Good to know
 
-- **On Kubernetes 1.30 and later, the pod is expected to be denied access.** Newer nodes default to an IMDS hop limit of 1, which stops pods from reaching the node's credentials.
-- To see the insecure behavior, reference `aws_launch_template.launch_template_node_group` from the node group in `dataplane/nodes/workers.tf`. Only do this in a test account.
+- **This lab is insecure on purpose.** Use a test account, and destroy it when you finish.
+- To see the protection, set `http_put_response_hop_limit` to `1` and `http_tokens` to `required` in `dataplane/nodes/launch-tp.tf`, re-apply, and recreate the pod. It should lose access.
 
 ## Clean up
 

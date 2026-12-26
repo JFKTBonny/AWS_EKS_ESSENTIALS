@@ -5,6 +5,11 @@ resource "aws_eks_node_group" "nodes" {
   subnet_ids = var.subnet_ids
   capacity_type  = "ON_DEMAND" #or "SPOT"
   instance_types = var.instance_types
+  # Hop limit of 2 lets pods reach the node credentials, which this lab demonstrates
+  launch_template {
+    id      = aws_launch_template.launch_template_node_group.id
+    version = aws_launch_template.launch_template_node_group.latest_version
+  }
   scaling_config {
     desired_size = 2
     max_size     = 3
