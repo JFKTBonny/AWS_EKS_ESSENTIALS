@@ -83,8 +83,7 @@ kubectl scale deployment inflate --replicas 0
 
 ## Good to know
 
-- `notes.txt` describes `Provisioner` and `ttlSecondsAfterEmpty`, which no longer exist. The manifests correctly use `NodePool` and `consolidateAfter`.
-- `nodepool.yml` allows up to 1,000 CPUs. Lower the limit to control costs.
+- `nodepool.yml` limits Karpenter to 20 CPUs in total, to control costs.
 - Karpenter must support the cluster's Kubernetes version. See the [compatibility matrix](https://karpenter.sh/docs/upgrading/compatibility/).
 
 ## Clean up

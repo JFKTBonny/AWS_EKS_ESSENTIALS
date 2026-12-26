@@ -56,7 +56,7 @@ spec:
 
   # Upper limit on total CPU provisioned by this NodePool (across all nodes)
   limits:
-    cpu: 1000
+    cpu: 20
 
   # Disruption policy for scale-down/consolidation
   disruption:

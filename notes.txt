@@ -15,8 +15,8 @@ Key Benefits
 
 Core Components
 ---------------
-        - **Provisioner**: Defines how and where nodes should be provisioned (e.g., limits, labels, taints).
-        - **EC2NodeClass**: Specifies infrastructure-level details like instance types, AMI, security groups.
+        - **NodePool**: Defines how and where nodes should be provisioned (e.g., limits, labels, taints).
+        - **EC2NodeClass**: Specifies infrastructure-level details like AMI, IAM role, subnets, security groups.
         - **Controller**: Karpenter's control loop that watches the Kubernetes API and acts accordingly.
 
 How It Works
@@ -28,21 +28,21 @@ How It Works
 
 Best Practices
 --------------
-        - Use `consolidation` to enable automatic node downscaling.
-        - Enable `ttlSecondsAfterEmpty` to remove empty nodes after a delay.
+        - Set `consolidationPolicy` to enable automatic node downscaling.
+        - Use `consolidateAfter` to control how long to wait before removing nodes.
         - Use spot capacity types for cost savings (if workload is interruptible).
-        - Use well-scoped IAM roles via IRSA (IAM Roles for Service Accounts).
+        - Use well-scoped IAM roles via EKS Pod Identity or IRSA.
 
 Key CRDs (Custom Resource Definitions)
 --------------------------------------
-        - `Provisioner`
-        - `EC2NodeClass` or `AWSNodeTemplate`
-        - `NodePool` (upcoming abstraction for multi-arch/multi-AZ management)
+        - `NodePool`
+        - `EC2NodeClass`
+        - `NodeClaim` (created by Karpenter for each node)
 
 Common Flags/Settings
 ----------------------
-        - `ttlSecondsAfterEmpty`: Time to wait before removing empty nodes.
-        - `consolidation`: Enable to automatically optimize existing node usage.
+        - `consolidateAfter`: Time to wait before consolidating nodes.
+        - `consolidationPolicy`: `WhenEmpty` or `WhenEmptyOrUnderutilized`.
         - `requirements`: Use to restrict zones, instance families, capacities.
 
 Useful Links
