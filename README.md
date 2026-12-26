@@ -8,9 +8,8 @@ Exposing applications outside the cluster with Classic, Network and Application 
 
 A VPC with public and private subnets and a NAT gateway, plus:
 
-- EKS cluster with subnets tagged for load balancer discovery
-- IAM policy for the AWS Load Balancer Controller, attached to the node role
-- Node group with an IMDS hop limit of 2, so the controller can use the node role
+- EKS cluster with an OIDC provider and subnets tagged for load balancer discovery
+- IAM role for the AWS Load Balancer Controller, assumed through IRSA
 
 | Setting | Value |
 |---|---|
@@ -29,7 +28,8 @@ A VPC with public and private subnets and a NAT gateway, plus:
 | `pods/nlb.yml` | Network Load Balancer example |
 | `pods/alb.yml` | Application Load Balancer through an Ingress |
 | `pods/test.yml` | nginx deployment behind an ALB |
-| `dataplane/nodes/policy.tf` | Controller IAM policy |
+| `controlplane/oidc.tf` | OIDC provider and the controller's IAM role |
+| `iam_policy.json` | Controller IAM policy |
 
 ## Before you start
 
@@ -53,12 +53,11 @@ kubectl get nodes
 
 ## Try it
 
-### 1. Try the Classic Load Balancer first, before installing the controller
+### 1. Create a Classic Load Balancer, which doesn't need the controller
 
 ```bash
 kubectl apply -f pods/clb.yml
-kubectl get service blueapp-svc
-kubectl delete -f pods/clb.yml
+kubectl get service clb-svc
 ```
 
 ### 2. Install the controller
@@ -68,7 +67,14 @@ bash script.sh
 kubectl get deployment -n kube-system aws-load-balancer-controller
 ```
 
-### 3. Create an ALB and get its address
+### 3. Create a Network Load Balancer
+
+```bash
+kubectl apply -f pods/nlb.yml
+kubectl get service nlb-svc
+```
+
+### 4. Create an Application Load Balancer
 
 ```bash
 kubectl apply -f pods/alb.yml
@@ -77,17 +83,16 @@ kubectl get ingress ingress-alb
 
 ## Good to know
 
-- Recent controller versions take over new `LoadBalancer` services, so `clb.yml` may create an NLB once the controller is installed.
-- In `pods/nlb.yml`, the load balancer annotations are on the Pod. Move them to the Service, or they have no effect.
-- The manifests reuse the names `blueapp-pod` and `blueapp-svc`. Delete one before applying the next.
-- The OIDC role in `controlplane/oidc.tf` has no policy and isn't linked to the service account. The controller uses the node role instead.
+- Load balancers take a few minutes to become reachable after they get an address.
+- `script.sh` turns off the controller's service webhook, so plain `LoadBalancer` services such as `clb.yml` still get a Classic Load Balancer.
+- `iam_policy.json` follows the upstream policy, without the Secrets Manager permission used only for NLB QUIC encryption.
 
 ## Clean up
 
 These resources cost money while they run. Remove them when you finish:
 
 ```bash
-kubectl delete -f pods/alb.yml
+kubectl delete -f pods/alb.yml -f pods/nlb.yml -f pods/clb.yml
 
 terraform destroy
 ```

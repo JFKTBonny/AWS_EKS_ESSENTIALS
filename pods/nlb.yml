@@ -2,13 +2,9 @@
 kind: Pod
 apiVersion: v1
 metadata:
-  name: blueapp-pod
+  name: nlb-pod
   labels:
-    app: blueapp
-  annotations: 
-    service.beta.kubernetes.io/aws-load-balancer-type: external
-    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
-    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+    app: nlb-app
 spec:
   containers:
     - name: blueapp
@@ -20,10 +16,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: blueapp-svc
+  name: nlb-svc
+  annotations: 
+    service.beta.kubernetes.io/aws-load-balancer-type: external
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
 spec:
   selector:
-    app: blueapp
+    app: nlb-app
   ports:
   - protocol: "TCP"
     port: 80

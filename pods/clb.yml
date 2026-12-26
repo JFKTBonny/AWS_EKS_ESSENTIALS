@@ -2,9 +2,9 @@
 kind: Pod
 apiVersion: v1
 metadata:
-  name: blueapp-pod
+  name: clb-pod
   labels:
-    app: blueapp
+    app: clb-app
 spec:
   containers:
     - name: blueapp
@@ -16,10 +16,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: blueapp-svc
+  name: clb-svc
 spec:
   selector:
-    app: blueapp
+    app: clb-app
   ports:
   - protocol: "TCP"
     port: 80

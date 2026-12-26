@@ -12,14 +12,15 @@ aws eks update-kubeconfig \
    --region ${AWS_REGION}
 
 echo "creating lb service account"
-cat >lb-controller-service-account.yml <<EOF
+kubectl apply -f - <<EOF
 apiVersion: v1
 kind: ServiceAccount
 metadata:
     name: aws-load-balancer-controller-sa
     namespace: kube-system
+    annotations:
+        eks.amazonaws.com/role-arn: arn:aws:iam::${ACCOUNT_ID}:role/MyAmazonEKSLoadBalancerControllerRole
 EOF
-kubectl apply -f lb-controller-service-account.yml
 
 #######################################helm chat ##########################################
 echo "add helm repo"
@@ -33,6 +34,7 @@ helm upgrade -i aws-load-balancer-controller eks/aws-load-balancer-controller \
   --set region=${AWS_REGION} \
   --set serviceAccount.create=false \
   --set vpcId="${VPC_ID}" \
+  --set enableServiceMutatorWebhook=false \
   --set serviceAccount.name=aws-load-balancer-controller-sa 
 
 #update lb controller

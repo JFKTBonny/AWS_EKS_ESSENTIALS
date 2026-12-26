@@ -2,9 +2,9 @@
 kind: Pod
 apiVersion: v1
 metadata:
-  name: blueapp-pod
+  name: alb-pod
   labels:
-    app: blueapp
+    app: alb-app
 spec:
   containers:
     - name: blueapp
@@ -16,10 +16,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: blueapp-svc
+  name: alb-svc
 spec:
   selector:
-    app: blueapp
+    app: alb-app
   ports:
   - protocol: "TCP"
     port: 80
@@ -41,6 +41,6 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: blueapp-svc
+              name: alb-svc
               port:
                 number: 80

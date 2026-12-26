@@ -31,5 +31,14 @@ resource "aws_iam_role" "oidc_role" {
   name               = "MyAmazonEKSLoadBalancerControllerRole"
 }
 
+# Permissions for the AWS Load Balancer Controller
+resource "aws_iam_policy" "load_balancer_controller_policy" {
+  name        = "MyAWSLoadBalancerControllerIAMPolicy"
+  description = "AWS Load Balancer Controller policy"
+  policy      = file("${path.module}/../iam_policy.json")
+}
 
-
+resource "aws_iam_role_policy_attachment" "load_balancer_controller_policy" {
+  policy_arn = aws_iam_policy.load_balancer_controller_policy.arn
+  role       = aws_iam_role.oidc_role.name
+}
