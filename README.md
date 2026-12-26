@@ -88,11 +88,6 @@ aws eks update-access-entry \
   --kubernetes-groups readonly-group
 ```
 
-## Good to know
-
-- `clusterrole.yaml` lists `deployment` instead of `deployments`, so the role can't read Deployments until that's corrected.
-- `script.sh` contains a hardcoded account ID in the `delete-access-entry` command.
-
 ## Clean up
 
 These resources cost money while they run. Remove them when you finish:

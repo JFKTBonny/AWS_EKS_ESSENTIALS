@@ -7,5 +7,5 @@ rules:
   resources: ["nodes","namespaces","pods"]
   verbs: ["get", "list"]
 - apiGroups: ["apps"]
-  resources: ["deployment","daemonsets"]
+  resources: ["deployments","daemonsets"]
   verbs: ["get","list","watch"]    

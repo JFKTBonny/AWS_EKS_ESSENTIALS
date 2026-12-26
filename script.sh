@@ -38,7 +38,7 @@ kubectl create clusterrolebinding readonly \
 --group=readonly-group
 
 # delete alice access entry
-aws eks delete-access-entry --cluster-name public-endpoint-cluster --principal-arn arn:aws:iam::163447728448:user/alice
+aws eks delete-access-entry --cluster-name public-endpoint-cluster --principal-arn arn:aws:iam::ACCOUNTID:user/alice
 
 
 
