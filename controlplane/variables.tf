@@ -2,7 +2,7 @@ variable "cluster_name" {
    default = "public-endpoint-cluster"
 }
 variable "cluster_version" {
-  default = "1.31"
+  default = "1.36"
 }
 variable "enis_subnet_ids" {}
 
