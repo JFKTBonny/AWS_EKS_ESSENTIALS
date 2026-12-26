@@ -14,7 +14,7 @@ resource "aws_iam_role" "eks_cluster_create_role" {
     Statement = [{
       Effect    = "Allow",
       Principal = {
-        AWS = "arn:aws:iam::163447728448:user/joyce"
+        AWS = data.aws_iam_user.joyce.arn
       },
       Action = "sts:AssumeRole"
     }]

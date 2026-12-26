@@ -21,12 +21,12 @@ resource "aws_instance" "instances" {
   }
 
   # Ensure the key pair exists before SSH provisioning
-  depends_on = [aws_key_pair.key-pair, null_resource.fix_key_permissions]
+  depends_on = [aws_key_pair.key-pair]
 
   connection {
       type        = "ssh"
       user        = "ubuntu"
-      private_key = file("${var.sshkey}.pem") # Path to your private key
+      private_key = tls_private_key.private-key.private_key_pem
       host        = self.public_ip
   }
 
@@ -53,17 +53,3 @@ resource "aws_instance" "instances" {
   
 }
 
-resource "null_resource" "fix_key_permissions" {
-  provisioner "local-exec" {
-    command = "chmod 400 key.pem"
-  }
-
-  # triggers = {
-  #   key_file = filemd5("${var.sshkey}.pem")
-
-    
-  # }
-
-  # depends_on = [aws_key_pair.key-pair]
-  
-}

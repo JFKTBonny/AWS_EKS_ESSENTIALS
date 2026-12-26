@@ -18,7 +18,7 @@ EOF
 
 cat <<EOF > /home/ubuntu/.aws/config
 [default]
-role_arn = arn:aws:iam::${ACCOUNT ID}:role/EKSClusterCreatorRole
+role_arn = arn:aws:iam::ACCOUNTID:role/EKSClusterCreatorRole
 source_profile = joyce-credentials
 region = us-east-1
 output = json

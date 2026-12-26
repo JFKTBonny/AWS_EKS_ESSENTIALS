@@ -7,3 +7,8 @@ variable "cluster_version" {
 }
 variable "eni_subnet_ids" {}
 variable "vpc_id" {}
+
+variable "public_access_cidrs" {
+  description = "CIDR blocks allowed to reach the public API endpoint"
+  type        = list(string)
+}

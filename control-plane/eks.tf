@@ -10,7 +10,7 @@ resource "aws_eks_cluster" "private_endpoint_cluster" {
     )
     endpoint_private_access = "true"
     endpoint_public_access  = "true"
-    public_access_cidrs = ["158.47.217.60/32"] 
+    public_access_cidrs = var.public_access_cidrs 
   }
   
   depends_on = [ aws_iam_role.cluster_role ]

@@ -7,7 +7,7 @@ resource "aws_security_group" "sg" {
       from_port   = ingress.value
       to_port     = ingress.value
       protocol    = "tcp"
-      cidr_blocks = [var.cidrBlocks["internet"]]
+      cidr_blocks = [var.admin_cidr]
     }
   }
   #outboud rule for updates and other outbound traffic
