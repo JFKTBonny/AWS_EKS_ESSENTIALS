@@ -82,7 +82,6 @@ kubectl auth can-i delete pods --as alice   # no
 
 ## Good to know
 
-- `readonly-binding.yml` lists `deployment` instead of `deployments`, so `alice` can't read Deployments until that's corrected.
 - `script.sh` maps `alice` to `system:masters`, which is full admin and overrides the read-only role. Use one or the other.
 
 ## Clean up
