@@ -53,7 +53,6 @@ kubectl get nodes
 ### 1. Install Istio
 
 ```bash
-kubectl create namespace istio-system
 bash istio/istio.sh
 kubectl get pods -n istio-system
 ```
@@ -77,7 +76,6 @@ for i in $(seq 1 10); do curl -s "http://$GATEWAY/"; echo; done
 
 ## Good to know
 
-- `istio.sh` deletes the `istio-system` namespace before recreating it, and stops if it doesn't exist. That's why the steps create it first. Don't run it against an Istio installation you want to keep.
 - The demo profile is for learning, not production.
 - The App Mesh resources in `control-plane/` are commented out and unused.
 

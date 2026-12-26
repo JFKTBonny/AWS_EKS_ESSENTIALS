@@ -18,8 +18,7 @@ aws eks update-kubeconfig \
    --region "${AWS_REGION}"
 
 # Create a namespace for Istio components
-kubectl delete namespace istio-system 
-kubectl create namespace istio-system 
+kubectl create namespace istio-system --dry-run=client -o yaml | kubectl apply -f -
 
 # Download istioctl if not already installed
 if ! command -v istioctl &> /dev/null; then
