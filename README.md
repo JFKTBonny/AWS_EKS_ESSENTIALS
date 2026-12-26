@@ -39,9 +39,12 @@ A VPC with public and private subnets and a NAT gateway, plus:
 
 ```bash
 git switch pod-volumes-nfs
+export TF_VAR_admin_cidr="$(curl -s https://checkip.amazonaws.com)/32"
 terraform init
 terraform apply
 ```
+
+Setting `TF_VAR_admin_cidr` limits SSH access to your current public IP address. NFS is open only inside the VPC.
 
 Connect to the cluster:
 
@@ -67,28 +70,42 @@ curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/v4.5.
 kubectl -n kube-system get pods -l app=csi-nfs-controller
 ```
 
-### 3. Get the NFS server's private IP and set it as `server` in `pods/persistent-provisioner.yml`
+### 3. Get the NFS server's private IP
 
 ```bash
-aws ec2 describe-instances --region us-east-1 \
+NFS_IP=$(aws ec2 describe-instances --region us-east-1 \
   --filters Name=tag:Name,Values=nfs-instance Name=instance-state-name,Values=running \
-  --query 'Reservations[].Instances[].PrivateIpAddress' --output text
+  --query 'Reservations[].Instances[].PrivateIpAddress' --output text)
+echo "$NFS_IP"
 ```
 
-### 4. Create the claim and pod
+### 4. Provision a volume dynamically
 
 ```bash
-kubectl apply -f pods/persistent-provisioner.yml
+sed "s/NFS_SERVER_IP/$NFS_IP/" pods/persistent-provisioner.yml | kubectl apply -f -
 kubectl get pvc nfs-pvc
 kubectl exec blueapp-nfs-pov -- tail /data/out.txt
 ```
 
+### 5. Bind a claim to a volume you define yourself
+
+```bash
+sed "s/NFS_SERVER_IP/$NFS_IP/" pods/persistent-gp2.yml | kubectl apply -f -
+kubectl get pv,pvc
+kubectl exec blueapp-nfs -- tail /data/out.txt
+```
+
+### 6. Mount a secret as files
+
+```bash
+kubectl apply -f pods/secret.yml
+kubectl exec blueapp-secret -- ls /opt/tomcat/secret-vol
+```
+
 ## Good to know
 
-- In `persistent-gp2.yml`, the claim selects the label `environment: dev`, but the volume doesn't have it, so the claim stays pending. Add that label to the volume first.
-- `persistent-gp2.yml` and `persistent-provisioner.yml` both create a claim named `nfs-pvc`, and `ephemeral.yml` and `secret.yml` both create a pod named `blueapp`. Use one of each pair at a time.
-- The NFS server exposes ports 22, 111 and 2049 to `0.0.0.0/0`. Restrict them in `nfs/variables.tf`.
 - `script.sh` is a collection of notes. Don't run it as a script.
+- Access is limited to the IP address you had when you ran `terraform apply`. If it changes, set `TF_VAR_admin_cidr` again and re-apply.
 
 ## Clean up
 

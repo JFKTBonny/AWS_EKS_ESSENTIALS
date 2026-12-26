@@ -20,6 +20,7 @@ module "nodes" {
 }
 module "nfs" {
   source = "./nfs"
+  admin_cidr = var.admin_cidr
   subnet_id = module.vpc.public_subnet_ids[0]
   vpc_id = module.vpc.vpc_id
 }

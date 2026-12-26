@@ -2,7 +2,7 @@
 variable "ports" {
   description = "ports"
   type        = list(any)
-  default     = [111,2049,22]
+  default     = [111,2049]
 }
 variable "internet" {
     default  = "0.0.0.0/0"
@@ -28,4 +28,13 @@ variable "eports" {
   description = "ports"
   type        = list(any)
   default     = [0]
+}
+
+variable "vpc_cidr" {
+  default = "10.0.0.0/16"
+}
+
+variable "admin_cidr" {
+  description = "CIDR block allowed to connect over SSH"
+  type        = string
 }

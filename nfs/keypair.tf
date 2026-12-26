@@ -10,4 +10,5 @@ resource "aws_key_pair" "key-pair" {
 resource "local_file" "exam-key" {
   content  = tls_private_key.private-key.private_key_pem
   filename = "${var.sshkey}.pem"
+  file_permission = "0400"
 }
