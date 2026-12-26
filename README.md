@@ -82,7 +82,6 @@ sudo -E kubefwd svc -n default
 ## Good to know
 
 - The dashboard's `admin-user` has full cluster admin rights. Don't expose the dashboard publicly.
-- The `my-nginx` service selects `run: my-nginx`, but the pods are labeled `app: nginx`, so it has no endpoints. Correct the selector before forwarding it.
 - Dashboard v2.7.0 is an old release. Use it for this lab only.
 
 ## Clean up
