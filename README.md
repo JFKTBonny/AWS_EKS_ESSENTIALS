@@ -74,7 +74,6 @@ kubectl get --raw /metrics > my-metrics
 
 ## Good to know
 
-- `kubectl get componentstatus`, used in the notes, is deprecated. Prefer the `/readyz` check above.
 - Cluster dumps can contain sensitive details. Review them before committing.
 
 ## Clean up
