@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: blueapp-pod
-  labels:	
+  labels:
     app: blueapp-label
 spec:
   containers:
