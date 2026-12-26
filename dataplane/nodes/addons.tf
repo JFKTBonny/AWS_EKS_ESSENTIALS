@@ -1,7 +1,7 @@
 resource "aws_eks_addon" "vpc_cni_addon" {
   cluster_name = var.cluster_name
   addon_name   = "vpc-cni"
-  #addon_version = "v1.18.5-eksbuild.1" 
+  #addon_version = "v1.23.3-eksbuild.2" 
    configuration_values = jsonencode({
      env = {
      ENABLE_PREFIX_DELEGATION = "true"
@@ -13,7 +13,7 @@ resource "aws_eks_addon" "vpc_cni_addon" {
 resource "aws_eks_addon" "eks_kube_proxy_addon" {
  cluster_name =  var.cluster_name
   addon_name   = "kube-proxy"
- # addon_version =  "v1.31.0-eksbuild.5" 
+ # addon_version =  "v1.36.0-eksbuild.71" 
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
 }
