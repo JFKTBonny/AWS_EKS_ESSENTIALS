@@ -52,7 +52,7 @@ kubectl get nodes
 
 ## Try it
 
-### 1. Install the controller and create the service network
+### 1. Install the Gateway API CRDs and the controller, then create the service network
 
 ```bash
 bash 1-scripts/1-install-controller.sh
@@ -74,9 +74,7 @@ bash 1-scripts/4-testing.sh
 
 ## Good to know
 
-- If `kubectl get gateway` reports an unknown resource type, install the [Gateway API CRDs](https://gateway-api.sigs.k8s.io/guides/) and run step 2 again.
-- The controller is pinned to v1.0.7. Check that it supports your Kubernetes version.
-- The first script deletes and recreates the controller's namespace each time it runs.
+- The install script pins the controller to v2.5.0 and the Gateway API CRDs to v1.5.0, the version that release is built against. Update them together.
 
 ## Clean up
 

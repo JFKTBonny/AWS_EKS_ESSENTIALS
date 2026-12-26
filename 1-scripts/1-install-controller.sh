@@ -14,9 +14,9 @@ export VPC_ID=$(aws ec2 describe-vpcs --filter "Name=tag:Name,Values=appmesh-clu
 echo "[INFO] Updating kubeconfig context for EKS cluster..."
 aws eks update-kubeconfig --name "$CLUSTER_NAME" --region "$AWS_REGION"
 
-# Cleanup previous deployment if it exists
-echo "[INFO] Deleting previous gateway controller namespace (if any)..."
-kubectl delete ns aws-application-networking-system --ignore-not-found
+# Install the Gateway API CRDs used by the controller
+echo "[INFO] Installing Gateway API CRDs..."
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.0/standard-install.yaml
 
 # Apply namespace manifest for controller
 echo "[INFO] Creating namespace for VPC Lattice controller..."
@@ -31,9 +31,15 @@ PREFIX_LIST_ID=$(aws ec2 describe-managed-prefix-lists \
   --query "PrefixLists[?PrefixListName=='com.amazonaws.$AWS_REGION.vpc-lattice'].PrefixListId" \
   --output text)
 
-aws ec2 authorize-security-group-ingress \
-  --group-id "$CLUSTER_SG" \
-  --ip-permissions "PrefixListIds=[{PrefixListId=${PREFIX_LIST_ID}}],IpProtocol=-1"
+RULE_COUNT=$(aws ec2 describe-security-group-rules \
+  --filters "Name=group-id,Values=$CLUSTER_SG" \
+  --query "length(SecurityGroupRules[?PrefixListId=='$PREFIX_LIST_ID' && !IsEgress])" \
+  --output text)
+if [ "$RULE_COUNT" = "0" ]; then
+  aws ec2 authorize-security-group-ingress \
+    --group-id "$CLUSTER_SG" \
+    --ip-permissions "PrefixListIds=[{PrefixListId=${PREFIX_LIST_ID}}],IpProtocol=-1"
+fi
 
 ###################### Service Account ##################################
 
@@ -53,9 +59,9 @@ aws ecr-public get-login-password --region us-east-1 | helm registry login \
   --username AWS \
   --password-stdin public.ecr.aws
 
-helm install gateway-api-controller \
+helm upgrade --install gateway-api-controller \
   oci://public.ecr.aws/aws-application-networking-k8s/aws-gateway-controller-chart \
-  --version v1.0.7 \
+  --version v2.5.0 \
   --set serviceAccount.create=false \
   --set serviceAccount.name=gateway-api-controller \
   --set role-name=pod-identity-vpc-lattice-role \
