@@ -1,6 +1,6 @@
 #!/bin/bash
 CLUSTER_NAME=karpenter-cluster
-KARPENTER_VERSION=1.1.1
+KARPENTER_VERSION=1.14.5
 ACCOUNT_ID=$(aws sts get-caller-identity --query "Account" --output text)
 CLUSTER_ENDPOINT=$(aws eks describe-cluster --name karpenter-cluster --query "cluster.endpoint" --output text)
 SERVICE_ACCOUNT=KarpenterControllerRole-karpenter-cluster
