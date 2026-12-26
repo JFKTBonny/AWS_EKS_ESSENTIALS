@@ -9,10 +9,10 @@
 *** aws ecr get-login-password --region us-east-1 is piped to the docker login so that you can use docker commands to administer the ECR...***
 
 - Build the blueapp image for the ECR:
-    docker build -t 163447728448.dkr.ecr.us-east-1.amazonaws.com/docker-images:blueapp .
+    docker build -t ACCOUNTID.dkr.ecr.us-east-1.amazonaws.com/docker-images:blueapp .
 
 - Push the image to ECR:
-     docker push 163447728448.dkr.ecr.us-east-1.amazonaws.com/docker-images:blueapp
+     docker push ACCOUNTID.dkr.ecr.us-east-1.amazonaws.com/docker-images:blueapp
 
 
 The previous command create and ecr registry, build a docker image and push it in that ecr...

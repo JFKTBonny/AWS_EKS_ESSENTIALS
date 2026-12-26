@@ -38,7 +38,6 @@ A VPC with public and private subnets and a NAT gateway, plus:
 
 ```bash
 git switch running-apps-k8s
-git restore --source=origin/main main.tf
 terraform init
 terraform apply
 ```
@@ -76,11 +75,6 @@ docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/docker-images:blueapp
 kubectl apply -f pods/pod-ecr.yml
 kubectl get pod blueapp-pod
 ```
-
-## Good to know
-
-- **`main.tf` doesn't work as committed.** It points to `controlplane/` and `dataplane/`, but the folders are `control-plane/` and `data-plane/`. The deploy steps restore the working version from `main`.
-- `script.sh` scales a deployment named `inflate`, which isn't in this branch.
 
 ## Clean up
 
