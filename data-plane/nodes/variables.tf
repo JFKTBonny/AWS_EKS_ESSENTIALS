@@ -3,7 +3,7 @@ variable "cluster_name" {
 }
 
 variable "cluster_version" {
-  default = "1.30"
+  default = "1.36"
 }
 variable "private_subnets_id" {}
 variable "instance_types" {

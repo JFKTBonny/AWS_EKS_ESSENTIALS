@@ -17,7 +17,7 @@ resource "aws_eks_addon" "vpc_cni_addon" {
 resource "aws_eks_addon" "eks_kube_proxy_addon" {
   cluster_name = var.cluster_name
   addon_name   = "kube-proxy"   
-  addon_version = "v1.31.0-eksbuild.2"
+  addon_version = "v1.36.0-eksbuild.71"
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
 
