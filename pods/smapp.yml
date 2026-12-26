@@ -5,7 +5,7 @@ metadata:
   name: irsa-service-account
   namespace: default
   annotations:
-    eks.amazonaws.com/role-arn: arn:aws:iam::163447728448:role/IRSARole
+    eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNTID:role/IRSARole
 ---
 kind: Pod
 apiVersion: v1

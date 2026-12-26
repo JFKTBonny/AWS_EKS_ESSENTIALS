@@ -58,10 +58,11 @@ aws secretsmanager create-secret \
   --secret-string '{"SECRET":"SuperSecret"}'
 ```
 
-### 2. Replace the account ID in `pods/smapp.yml`, then run the app
+### 2. Run the app with your account ID filled in
 
 ```bash
-kubectl apply -f pods/smapp.yml
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+sed "s/ACCOUNTID/$ACCOUNT_ID/" pods/smapp.yml | kubectl apply -f -
 kubectl logs smapp
 ```
 
@@ -73,7 +74,7 @@ kubectl get pod smapp -o yaml | grep -A1 -E 'AWS_ROLE_ARN|AWS_WEB_IDENTITY_TOKEN
 
 ## Good to know
 
-- The node role also has `SecretsManagerReadWrite`. Remove it from `dataplane/nodes/iam.tf` to prove that access really comes from IRSA.
+- The node role has no Secrets Manager access, so the app's access can only come from `IRSARole`.
 - `IRSARole` has full S3 and Secrets Manager access. Scope it down for real use.
 - `crds.yaml` and `iam_policy.json` aren't used by the steps in this lab.
 
