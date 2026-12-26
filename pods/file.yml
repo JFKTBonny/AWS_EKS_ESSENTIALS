@@ -1,48 +1,52 @@
+# Example of a static NFS volume. Set the server and path before using it.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-name: example-persistent-volume
+  name: example-persistent-volume
+  labels:
+    environment: "prod"
 spec:
-storageClassName: standard
-capacity:
-storage: 10Gi
-volumeMode: Filesystem
-accessModes:
-- ReadWriteMany
-persistentVolumeReclaimPolicy: Retain
-nfs:
-server: 172.10.1.1
+  storageClassName: standard
+  capacity:
+    storage: 10Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 172.10.1.1
+    path: /
 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-name: example-persistent-volume-claim
+  name: example-persistent-volume-claim
 spec:
-storageClassName: standard
-resources:
-requests:
-storage: 500Mi
-volumeMode: Filesystem
-accessModes:
-- ReadWriteMany
-selector:
-matchLabels:
-environment: "prod"
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 500Mi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  selector:
+    matchLabels:
+      environment: "prod"
 
 ---
 apiVersion: v1
 kind: Pod
 metadata:
-name: pod-pvc-as-volume
+  name: pod-pvc-as-volume
 spec:
-containers:
-- image: nginx
-name: nginx-application
-volumeMounts:
-- mountPath: /data/application
-name: example-storage
-volumes:
-- name: example-storage
-persistentVolumeClaim:
-claimName: example-claim
+  containers:
+    - image: nginx
+      name: nginx-application
+      volumeMounts:
+        - mountPath: /data/application
+          name: example-storage
+  volumes:
+    - name: example-storage
+      persistentVolumeClaim:
+        claimName: example-persistent-volume-claim
